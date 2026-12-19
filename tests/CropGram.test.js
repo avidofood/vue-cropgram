@@ -39,7 +39,7 @@ describe('items', () => {
     });
 
     it('hides the cropper with showCropper set to false, but keeps the selection', async () => {
-        const wrapper = mountCropGram({ showCropper: false });
+        const wrapper = mountCropGram({ showCropper: false }, { attachTo: document.body });
         await nextTick();
 
         expect(wrapper.find('.cp-view').isVisible()).toBe(false);

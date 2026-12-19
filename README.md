@@ -284,7 +284,7 @@ I have only limited time to develop this package further. If you help me to impr
 
 ## Development
 
-You need Node.js 22.22.2 or newer in the 22 line, or 24.15 or newer (see `.nvmrc`). jsdom 30 needs these versions for the tests.
+`.nvmrc` sets Node.js 26 as the default. The tests use jsdom 31, which needs Node.js 22.22.2 or later in the 22 line, 24.15.0 or later in the 24 line, or 26 or later.
 
 ```bash
 npm install

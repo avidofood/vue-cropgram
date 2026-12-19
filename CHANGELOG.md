@@ -2,6 +2,14 @@
 
 This file lists the changes of version 2.x (Vue 3). Version 1.x (Vue 2) is on the `1x` branch.
 
+## Unreleased
+
+### Changed
+
+- Development and releases now use Node.js 26 by default.
+- We updated the development dependencies, including jsdom from 30 to 31.
+- The test tools now use glob 15, editorconfig 4 and minimatch 11.
+
 ## 2.0.0
 
 Version 2.0 works with Vue 3. The README has a section "Migration from 1.x to 2.x" with the steps for your code.

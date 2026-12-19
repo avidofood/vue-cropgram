@@ -258,10 +258,15 @@ describe('review of the feature round with the real cropper', () => {
 
 describe('failed reload with the real cropper', () => {
     it('ends the reload after the cropper drew the error image', async () => {
-        // Fake timers drive the 30 ms debounce of the cropper and the image loads of
-        // tests/browser/stubs.js, so the test checks each state once, in a fixed order.
+        // Fake timers control the 30 ms debounce, the image loads and the animation
+        // frame that draws the error image. This keeps the checks in a fixed order.
         // A URL with "broken" fails to load in the stubs. Nothing goes to the network.
-        vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'] });
+        vi.useFakeTimers({
+            toFake: [
+                'setTimeout', 'clearTimeout', 'setInterval', 'clearInterval',
+                'requestAnimationFrame', 'cancelAnimationFrame',
+            ],
+        });
         try {
             const url = 'broken.jpg#preview';
             const wrapper = mountCropGram({ items: [url, url] });
